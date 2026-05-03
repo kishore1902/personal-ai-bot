@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal AI Assistant with persistent memory - Your AI Brain System">
+  <title>AI Brain System — Personal AI Assistant</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🧠</div>
+        <div>
+          <h1>AI Brain</h1>
+          <p>Your Second Brain</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <span class="icon">📊</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="chat" id="nav-chat">
+          <span class="icon">💬</span><span>Chat</span>
+        </button>
+        <button class="nav-item" data-page="memories" id="nav-memories">
+          <span class="icon">🧩</span><span>Memories</span>
+        </button>
+        <button class="nav-item" data-page="upload" id="nav-upload">
+          <span class="icon">📁</span><span>Upload</span>
+        </button>
+        <button class="nav-item" data-page="schedules" id="nav-schedules">
+          <span class="icon">🔔</span><span>Schedules</span>
+        </button>
+        <button class="nav-item" data-page="settings" id="nav-settings">
+          <span class="icon">⚙️</span><span>Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="api-status">
+          <span class="status-dot" id="api-status-dot"></span>
+          <span id="api-status-text">Checking API...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Page -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h2>🧠 Brain Dashboard</h2>
+            <p>Overview of your AI memory system</p>
+          </div>
+        </div>
+        <div class="dashboard-content">
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <h3>📁 Memory Categories</h3>
+              <div class="category-list" id="category-chart"></div>
+            </div>
+            <div class="dashboard-card">
+              <h3>🕐 Recent Memories</h3>
+              <div class="activity-list" id="recent-memories"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat Page -->
+      <section class="page" id="page-chat">
+        <div class="chat-container">
+          <div class="chat-sidebar">
+            <div class="chat-sidebar-header">
+              <button class="btn btn-primary" style="width:100%" id="new-chat-btn">✨ New Chat</button>
+            </div>
+            <div class="chat-list" id="chat-list"></div>
+          </div>
+          <div class="chat-main">
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-welcome">
+                <div class="welcome-icon">🧠</div>
+                <h3>Hello! I'm your AI Brain</h3>
+                <p>I remember everything you tell me. Ask me anything — I'll use your stored memories to give personalized answers.</p>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <div class="chat-input-wrapper">
+                <button class="btn-icon" id="voice-btn" title="Voice input" style="background:none;border:none;font-size:20px;cursor:pointer;padding:8px;color:var(--text-secondary)">🎤</button>
+                <textarea id="chat-input" placeholder="Type or speak a message..." rows="1"></textarea>
+                <button class="btn-icon" id="tts-toggle" title="Toggle voice output" style="background:none;border:none;font-size:18px;cursor:pointer;padding:8px;color:var(--text-muted)">🔇</button>
+                <button class="send-btn" id="send-btn" title="Send message">➤</button>
+              </div>
+              <div id="voice-status" style="font-size:11px;color:var(--accent-light);margin-top:4px;min-height:16px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memories Page -->
+      <section class="page" id="page-memories">
+        <div class="page-header">
+          <div>
+            <h2>🧩 Memory Bank</h2>
+            <p>Manage your AI's knowledge base</p>
+          </div>
+          <button class="btn btn-primary" id="add-memory-btn">+ Add Memory</button>
+        </div>
+        <div class="memories-content">
+          <div class="memories-toolbar">
+            <div class="search-wrapper">
+              <input type="text" class="search-input" id="memory-search" placeholder="Search memories...">
+            </div>
+            <select class="filter-select" id="memory-filter">
+              <option value="all">All Categories</option>
+              <option value="general">General</option>
+              <option value="preference">Preferences</option>
+              <option value="fact">Facts</option>
+              <option value="goal">Goals</option>
+              <option value="habit">Habits</option>
+              <option value="work">Work</option>
+              <option value="health">Health</option>
+              <option value="relationship">Relationships</option>
+              <option value="uploaded">Uploaded</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="memories-grid" id="memories-grid"></div>
+        </div>
+      </section>
+
+      <!-- Upload Page -->
+      <section class="page" id="page-upload">
+        <div class="page-header">
+          <div>
+            <h2>📁 Upload Knowledge</h2>
+            <p>Feed your AI brain with files and text</p>
+          </div>
+        </div>
+        <div class="memories-content">
+          <div class="upload-area" id="upload-area">
+            <div class="upload-icon">📄</div>
+            <h4>Drop files here or click to upload</h4>
+            <p>Supports PDF, TXT, MD, JSON, CSV (max 10MB)</p>
+            <input type="file" id="file-input" hidden accept=".pdf,.txt,.md,.json,.csv">
+          </div>
+          <div id="upload-status"></div>
+          <div class="dashboard-card" style="margin-top:24px">
+            <h3>📝 Quick Add Text</h3>
+            <div class="form-group" style="margin-top:16px">
+              <label>Title</label>
+              <input type="text" id="quick-title" placeholder="e.g., My favorite foods">
+            </div>
+            <div class="form-group">
+              <label>Content</label>
+              <textarea id="quick-content" placeholder="Type anything you want me to remember..." rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="quick-category">
+                <option value="general">General</option>
+                <option value="preference">Preference</option>
+                <option value="fact">Fact</option>
+                <option value="goal">Goal</option>
+                <option value="habit">Habit</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="quick-save-btn">💾 Save to Memory</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedules Page -->
+      <section class="page" id="page-schedules">
+        <div class="page-header">
+          <div>
+            <h2>Schedules & Alerts</h2>
+            <p>Set reminders and get notified on time</p>
+          </div>
+          <button class="btn btn-primary" id="add-schedule-btn">+ Add Schedule</button>
+        </div>
+        <div class="memories-content">
+          <div id="schedules-list"></div>
+        </div>
+      </section>
+
+      <!-- Settings Page -->
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <div>
+            <h2>Settings</h2>
+            <p>Configure your AI provider and API keys</p>
+          </div>
+        </div>
+        <div class="memories-content">
+          <div class="dashboard-card" style="margin-bottom:24px">
+            <h3>AI Provider</h3>
+            <div class="form-group" style="margin-top:16px">
+              <label>Active Provider</label>
+              <select id="settings-provider">
+                <option value="ollama">Ollama (Local)</option>
+                <option value="google">Google Gemini</option>
+              </select>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <h3>Ollama (Local)</h3>
+              <div class="form-group" style="margin-top:16px">
+                <label>Model</label>
+                <input type="text" id="settings-ollama-model" placeholder="llama3:8b">
+              </div>
+              <p style="font-size:12px;color:var(--text-muted)">Runs locally via Ollama. No API key needed.</p>
+            </div>
+            <div class="dashboard-card">
+              <h3>Google Gemini</h3>
+              <div class="form-group" style="margin-top:16px">
+                <label>API Key</label>
+                <input type="password" id="settings-google-key" placeholder="AIza...">
+              </div>
+              <div class="form-group">
+                <label>Model</label>
+                <select id="settings-google-model">
+                  <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash</option>
+                  <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
+                  <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                  <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite</option>
+                  <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="save-settings-btn" style="margin-top:24px">Save Settings</button>
+          <span id="settings-status" style="margin-left:12px;font-size:13px;color:var(--text-secondary)"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Memory Modal -->
+  <div class="modal-overlay" id="memory-modal">
+    <div class="modal">
+      <h3 id="modal-title">Add Memory</h3>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="modal-mem-title" placeholder="Memory title">
+      </div>
+      <div class="form-group">
+        <label>Content</label>
+        <textarea id="modal-mem-content" placeholder="Memory content" rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="modal-mem-category">
+          <option value="general">General</option>
+          <option value="preference">Preference</option>
+          <option value="fact">Fact</option>
+          <option value="goal">Goal</option>
+          <option value="habit">Habit</option>
+          <option value="work">Work</option>
+          <option value="health">Health</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tags (comma-separated)</label>
+        <input type="text" id="modal-mem-tags" placeholder="e.g., food, personal, important">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-danger" id="modal-delete" style="display:none">Delete</button>
+        <button class="btn btn-primary" id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
