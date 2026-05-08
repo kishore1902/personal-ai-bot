@@ -11,6 +11,9 @@ server/data/
 .env
 .env.local
 
+# Documents
+*.pdf
+
 # OS files
 .DS_Store
 Thumbs.db
