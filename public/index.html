@@ -75,13 +75,23 @@
       <!-- Chat Page -->
       <section class="page" id="page-chat">
         <div class="chat-container">
-          <div class="chat-sidebar">
+          <div class="chat-sidebar" id="chat-sidebar">
             <div class="chat-sidebar-header">
               <button class="btn btn-primary" style="width:100%" id="new-chat-btn">✨ New Chat</button>
             </div>
             <div class="chat-list" id="chat-list"></div>
           </div>
           <div class="chat-main">
+            <div class="chat-topbar">
+              <button class="chat-history-toggle" id="chat-history-toggle" title="Toggle chat history">
+                <span class="toggle-icon" id="toggle-icon">☰</span>
+                <span class="toggle-label" id="toggle-label">History</span>
+              </button>
+              <div class="chat-topbar-title" id="chat-topbar-title">New Conversation</div>
+              <button class="btn-new-chat" id="topbar-new-chat-btn" title="Start a new conversation">
+                <span>✨</span><span>New Chat</span>
+              </button>
+            </div>
             <div class="chat-messages" id="chat-messages">
               <div class="chat-welcome">
                 <div class="welcome-icon">🧠</div>

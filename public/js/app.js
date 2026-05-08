@@ -221,6 +221,22 @@ async function deleteMemory() {
 let currentConversationId = null;
 let isTyping = false;
 
+// Chat history sidebar toggle
+const chatSidebar = document.getElementById('chat-sidebar');
+const chatHistoryToggle = document.getElementById('chat-history-toggle');
+const toggleIcon = document.getElementById('toggle-icon');
+const toggleLabel = document.getElementById('toggle-label');
+
+// Start collapsed
+chatSidebar.classList.add('collapsed');
+
+chatHistoryToggle.addEventListener('click', () => {
+  const isCollapsed = chatSidebar.classList.toggle('collapsed');
+  chatHistoryToggle.classList.toggle('active', !isCollapsed);
+  toggleIcon.textContent = isCollapsed ? '☰' : '✕';
+  toggleLabel.textContent = isCollapsed ? 'History' : 'Close';
+});
+
 async function loadConversations() {
   try {
     const { data } = await API.get('/api/chat/conversations');
@@ -238,21 +254,36 @@ async function loadConversations() {
   } catch (e) { console.error('Load conversations error:', e); }
 }
 
-document.getElementById('new-chat-btn').addEventListener('click', () => {
+function startNewChat() {
   currentConversationId = null;
+  document.getElementById('chat-topbar-title').textContent = 'New Conversation';
   const msgs = document.getElementById('chat-messages');
   msgs.innerHTML = `<div class="chat-welcome"><div class="welcome-icon">🧠</div><h3>Hello! I'm your AI Brain</h3><p>I remember everything you tell me. Ask me anything — I'll use your stored memories to give personalized answers.</p></div>`;
   loadConversations();
-});
+  // Auto-close sidebar
+  chatSidebar.classList.add('collapsed');
+  chatHistoryToggle.classList.remove('active');
+  toggleIcon.textContent = '☰';
+  toggleLabel.textContent = 'History';
+}
+
+document.getElementById('new-chat-btn').addEventListener('click', startNewChat);
+document.getElementById('topbar-new-chat-btn').addEventListener('click', startNewChat);
 
 async function loadConversation(id) {
   currentConversationId = id;
   try {
     const { data } = await API.get(`/api/chat/conversations/${id}`);
+    document.getElementById('chat-topbar-title').textContent = data.title || 'Untitled';
     const msgs = document.getElementById('chat-messages');
     msgs.innerHTML = data.messages.map(m => renderMessage(m)).join('');
     msgs.scrollTop = msgs.scrollHeight;
     loadConversations();
+    // Auto-close sidebar after selecting a conversation
+    chatSidebar.classList.add('collapsed');
+    chatHistoryToggle.classList.remove('active');
+    toggleIcon.textContent = '☰';
+    toggleLabel.textContent = 'History';
   } catch (e) { toast('Failed to load conversation', 'error'); }
 }
 
